@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ariba ✨🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: #fff;
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Twinkling Stars Background */
+    .star {
+      position: fixed;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0.3;
+      animation: twinkle infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.15; transform: scale(0.8); }
+      100% { opacity: 0.95; transform: scale(1.3); }
+    }
+
+    /* Music Button */
+    .music-btn {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      background: rgba(255, 215, 130, 0.14);
+      border: 1px solid rgba(255, 215, 130, 0.45);
+      color: #ffe8a3;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 440px;
+      z-index: 2;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.65s ease;
+    }
+
+    .screen.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gold-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.1rem;
+      background: linear-gradient(90deg, #ffe29f, #ffa99f, #ffd166);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+      line-height: 1.25;
+      filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.35));
+    }
+
+    .sub {
+      color: #d6dce8;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      border: none;
+      padding: 13px 34px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #1a1025;
+      background: linear-gradient(90deg, #ffd166, #ff8fab);
+      box-shadow: 0 0 24px rgba(255, 209, 102, 0.45);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 32px rgba(255, 143, 171, 0.75);
+    }
+
+    /* ================= SCREEN 1: 3D ENVELOPE ================= */
+    .envelope-wrap {
+      margin: 26px auto 24px;
+      width: 270px;
+      height: 180px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .envelope-wrap:hover { transform: scale(1.05); }
+
+    .envelope-body {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #2d1b3d, #4a1e4b);
+      border: 2px solid #ffd166;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 209, 102, 0.2);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 133px solid transparent;
+      border-right: 133px solid transparent;
+      border-top: 96px solid #6b275f;
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 3;
+    }
+
+    .envelope-wrap.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle, #ff4d79, #b81d48);
+      border: 2px solid #ffd166;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      z-index: 4;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.1); }
+    }
+
+    .env-text {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.8rem;
+      color: #ffe8a3;
+      z-index: 2;
+    }
+
+    /* ================= SCREEN 2: 3D FLIP CARDS ================= */
+    .flip-container {
+      perspective: 1000px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+
+    .flip-card {
+      width: 100%;
+      min-height: 108px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+    }
+
+    .flip-container.flipped .flip-card {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .flip-front {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      color: #ffe8a3;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .flip-back {
+      background: linear-gradient(135deg, rgba(255, 77, 136, 0.25), rgba(255, 209, 102, 0.18));
+      border: 1px solid #ff8fab;
+      color: #fff;
+      transform: rotateY(180deg);
+      font-size: 0.9rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ================= SCREEN 3: BALLOON POP ================= */
+    .balloon-stage {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+      margin: 26px 0 22px;
+      min-height: 155px;
+      align-items: center;
+    }
+
+    .balloon-item {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.25s;
+    }
+
+    .balloon-item:hover { transform: translateY(-8px) scale(1.06); }
+
+    .balloon-shape {
+      width: 78px;
+      height: 96px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: inset -8px -10px 18px rgba(0,0,0,0.25), 0 10px 25px rgba(0,0,0,0.4);
+      position: relative;
+      animation: floatBalloon 2.6s ease-in-out infinite;
+    }
+
+    .b1 { background: linear-gradient(135deg, #ff4d88, #b81d62); animation-delay: 0s; }
+    .b2 { background: linear-gradient(135deg, #ffd166, #e09f3e); animation-delay: 0.4s; }
+    .b3 { background: linear-gradient(135deg, #9b5de5, #5a189a); animation-delay: 0.8s; }
+
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .balloon-msg {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid #ffd166;
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      color: #ffe8a3;
+      width: 112px;
+      animation: fadeUp 0.4s ease;
+    }
+
+    .balloon-item.popped .balloon-shape { display: none; }
+    .balloon-item.popped .balloon-msg { display: block; }
+
+    /* ================= SCREEN 4: GOLDEN GLASS LETTER ================= */
+    .glass-letter {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 209, 102, 0.45);
+      border-radius: 24px;
+      padding: 26px 20px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .cake-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 6px;
+      animation: bounce 1.8s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .shayari-card {
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid #ffd166;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      font-style: italic;
+      line-height: 1.68;
+      color: #fff3d6;
+    }
+
+    .thought-card {
+      background: rgba(255, 143, 171, 0.12);
+      border: 1px dashed rgba(255, 143, 171, 0.5);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #f8d7e4;
+      line-height: 1.55;
+    }
+
+    .thought-card span {
+      display: block;
+      color: #ffd166;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .sign {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #ffd166;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Agar aapke meer folder mein birthday.mp3 hai toh ye bajega -->
+  <audio id="bgMusic" src="birthday.mp3" loop></audio>
+  <button id="musicBtn" class="music-btn" onclick="toggleMusic()">🔇 Music</button>
+
+  <div class="container">
+
+    <!-- SCREEN 1: 3D ENVELOPE -->
+    <div id="screen1" class="screen active">
+      <h1 class="gold-title">Happy Birhday Ariba✨</h1>
+      <p class="sub">Ariba, tumhare naam ek khaas Birthday lifafa aaya hai... kholne ke liye is par tap karo 👇</p>
+
+      <div id="envelope" class="envelope-wrap" onclick="openEnvelope()">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">💖</div>
+          <div class="env-text">For Ariba</div>
+        </div>
+      </div>
+
+      <p style="font-size: 0.82rem; color: #9aa5b8;">(Tap the envelope to open)</p>
+    </div>
+
+    <!-- SCREEN 2: 3D FLIP CARDS -->
+    <div id="screen2" class="screen">
+      <h1 class="gold-title">Dil Se Duaayein 💫</h1>
+      <p class="sub">Teeno cards par tap karke unhe flip karo:</p>
+
+      <div class="flip-container" onclick="flipCard(this)">
+        <div class="flip-card">
+          <div class="flip-front">✨ Tap to Flip — Shayari #1</div>
+          <div class="flip-back">"Chand sitaron se bhi zyada chamak ho tumhari zindagi mein, har subah nayi khushi aur sukoon laye tumhari zindagi mein!" 🌙✨</div>
+        </div>
+      </div>
+
+      <div class="flip-container" onclick="flipCard(this)">
+        <div class="flip-card">
+          <div class="flip-front">🌸 Tap to Flip — Shayari #2</div>
+          <div class="flip-back">"Har pal tumhare chehre par yuhi muskaan bani rahe, jo bhi tum dil se maango wo har dua qubool rahe!" 🤲💖</div>
+        </div>
+      </div>
+
+      <div class="flip-container" onclick="flipCard(this)">
+        <div class="flip-card">
+          <div class="flip-front">💎 Tap to Flip — Special Thought</div>
+          <div class="flip-back">"Zindagi ka sabse khoobsurat tohfa ache log hote hain — aur Ariba, tum un khaas logon mein se ek ho!" 🌸</div>
+        </div>
+      </div>
+
+      <button id="toBalloonsBtn" class="btn" style="display:none; margin-top: 12px;" onclick="goToScreen(3)">Next Surprise 🎈</button>
+    </div>
+
+    <!-- SCREEN 3: POP THE BALLOONS -->
+    <div id="screen3" class="screen">
+      <h1 class="gold-title">Pop Your Gifts! 🎈</h1>
+      <p class="sub">Teeno balloons par tap karke unhe phodo aur apni 3 blessings dekho:</p>
+
+      <div class="balloon-stage">
+        <div class="balloon-item" onclick="popBalloon(this)">
+          <div class="balloon-shape b1">🎈</div>
+          <div class="balloon-msg">✨ Dher Saari Khushiyan</div>
+        </div>
+        <div class="balloon-item" onclick="popBalloon(this)">
+          <div class="balloon-shape b2">🎈</div>
+          <div class="balloon-msg">🌟 Badi Kamyabi & Sehat</div>
+        </div>
+        <div class="balloon-item" onclick="popBalloon(this)">
+          <div class="balloon-shape b3">🎈</div>
+          <div class="balloon-msg">😊 Hamesha Pyaari Muskaan</div>
+        </div>
+      </div>
+
+      <button id="toFinalBtn" class="btn" style="display:none;" onclick="showFinal()">Open Birthday Letter 💌</button>
+    </div>
+
+    <!-- SCREEN 4: GOLDEN GLASS LETTER -->
+    <div id="screen4" class="screen">
+      <div class="glass-letter">
+        <div class="cake-emoji">🎂</div>
+        <h1 class="gold-title" style="font-size: 2.8rem;">Happy Birthday Ariba!</h1>
+
+        <div class="shayari-card">
+          "Phool khilte rahein zindagi ki raah mein,<br>
+          Hasi chamakti rahe tumhari nigaah mein,<br>
+          Kadam kadam par mile khushiyon ki bahaar tumhe,<br>
+          Yahi dua hai hamari tumhare janamdin par!" 🎉✨
+        </div>
+
+        <div class="thought-card">
+          <span>✨ A Thought For You</span>
+          Kabhi apni muskaan aur apni acchai ko mat khona, Ariba. Tum jaisi ho, waisi hi bahut khoobsurat aur khaas ho. Keep shining always! 🌟
+        </div>
+
+        <div class="sign">— Shahwaz 💖</div>
+        <button class="btn" style="padding: 10px 26px; font-size: 0.92rem;" onclick="fireworks()">Fireworks Again 🎆</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Twinkling Stars Generate karna
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement("div");
+      star.className = "star";
+      const size = Math.random() * 2.8 + 1;
+      star.style.width = size + "px";
+      star.style.height = size + "px";
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+      star.style.animationDelay = Math.random() * 2 + "s";
+      document.body.appendChild(star);
+    }
+
+    // Music Logic (birthday.mp3)
+    const bgMusic = document.getElementById("bgMusic");
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      const btn = document.getElementById("musicBtn");
+      if (!musicPlaying) {
+        bgMusic.play().then(() => {
+          musicPlaying = true;
+          btn.innerText = "🔊 Music On";
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicPlaying = false;
+        btn.innerText = "🔇 Music Off";
+      }
+    }
+
+    function goToScreen(num) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen" + num).classList.add("active");
+    }
+
+    // Screen 1: Open Envelope
+    function openEnvelope() {
+      const env = document.getElementById("envelope");
+      if (env.classList.contains("opened")) return;
+      env.classList.add("opened");
+      if (!musicPlaying) toggleMusic();
+      fireworks();
+      setTimeout(() => goToScreen(2), 750);
+    }
+
+    // Screen 2: Flip Cards
+    let flippedCount = 0;
+    function flipCard(el) {
+      if (el.classList.contains("flipped")) return;
+      el.classList.add("flipped");
+      flippedCount++;
+      if (flippedCount === 3) {
+        document.getElementById("toBalloonsBtn").style.display = "inline-block";
+      }
+    }
+
+    // Screen 3: Balloon Pop
+    let poppedCount = 0;
+    function popBalloon(el) {
+      if (el.classList.contains("popped")) return;
+      el.classList.add("popped");
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.6 } });
+      poppedCount++;
+      if (poppedCount === 3) {
+        document.getElementById("toFinalBtn").style.display = "inline-block";
+      }
+    }
+
+    // Screen 4: Final Letter
+    function showFinal() {
+      goToScreen(4);
+      fireworks();
+    }
+
+    function fireworks() {
+      confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
+      setTimeout(() => confetti({ particleCount: 70, angle: 60, spread: 55, origin: { x: 0 } }), 250);
+      setTimeout(() => confetti({ particleCount: 70, angle: 120, spread: 55, origin: { x: 1 } }), 450);
+    }
+  </script>
+</body>
+</html>
